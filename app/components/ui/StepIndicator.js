@@ -17,11 +17,10 @@ export default function StepIndicator() {
         if (step === 4) return formData.situation.trim() !== '' && (formData.gedankenReactions || []).length > 0 && (formData.gefuehleReactions || []).length > 0;
         if (step === 5) return formData.situation.trim() !== '' && (formData.gedankenReactions || []).length > 0 && (formData.gefuehleReactions || []).length > 0 && (formData.koerperReactions || []).length > 0;
         if (step === 6) {
-            // Step 6 requires at least one behavioral reaction to be selected
-            const hasBehaviorReactions = (formData.behaviorReactions || []).length > 0 ||
-                (formData.thoughtManagementReactions || []).length > 0 ||
-                (formData.feelingManagementReactions || []).length > 0 ||
-                (formData.socialBehaviorReactions || []).length > 0;
+            // Step 6 requires at least one current reaction, and every current reaction classified
+            const currentReactions = formData.currentReactions || [];
+            const hasBehaviorReactions = currentReactions.length > 0 &&
+                currentReactions.every(reaction => formData.reactionHelpfulness?.[reaction]);
             return formData.situation.trim() !== '' && (formData.gedankenReactions || []).length > 0 && (formData.gefuehleReactions || []).length > 0 && (formData.koerperReactions || []).length > 0 && hasBehaviorReactions;
         }
         if (step === 7) {

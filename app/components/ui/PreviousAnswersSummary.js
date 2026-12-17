@@ -75,40 +75,39 @@ export default function PreviousAnswersSummary({ formData, includeSteps = [], cl
         }
 
         if (stepKey === 'behavior') {
-            const behaviorCategories = [
-                { key: 'behaviorReactions', title: t('summary.behavior', 'Behavior') },
-                { key: 'thoughtManagementReactions', title: t('summary.thoughtManagement', 'Thought Management') },
-                { key: 'feelingManagementReactions', title: t('summary.feelingManagement', 'Feeling Management') },
-                { key: 'socialBehaviorReactions', title: t('summary.socialBehavior', 'Social Behavior') }
-            ];
+            const current = formData.currentReactions || [];
+            const fresh = formData.newReactions || [];
 
-            const hasAnyReactions = behaviorCategories.some(category =>
-                (formData[category.key] || []).length > 0
-            );
+            if (current.length > 0 || fresh.length > 0) {
+                // Show the classification from step 5 next to each current reaction
+                const currentIntensities = formData.currentReactionsIntensities || {};
+                const currentLabels = current.map(reaction => {
+                    const type = formData.reactionHelpfulness?.[reaction];
+                    return type ? `${reaction} (${t(`summary.reactionTypes.${type}`)})` : reaction;
+                });
+                const currentLabelIntensities = Object.fromEntries(
+                    current.map((reaction, i) => [currentLabels[i], currentIntensities[reaction]])
+                );
 
-            if (hasAnyReactions) {
                 return (
                     <div key={stepKey} className="mt-3">
                         <p className="font-bold text-sm text-gray-500">
-                            {t('summary.behavioralReactions', 'Behavioral Reactions')}
+                            {t('summary.behavioralReactions', 'Reaktionen')}
                         </p>
-                        {behaviorCategories.map(category => {
-                            const reactions = formData[category.key] || [];
-                            const intensities = formData[`${category.key}Intensities`] || {};
-
-                            if (reactions.length === 0) return null;
-
-                            return (
-                                <ReactionBlock
-                                    key={category.key}
-                                    title={category.title + ':'}
-                                    reactions={reactions}
-                                    intensities={intensities}
-                                    className="ml-4"
-                                    titleSize="xs"
-                                />
-                            );
-                        })}
+                        <ReactionBlock
+                            title={t('summary.currentReactions') + ':'}
+                            reactions={currentLabels}
+                            intensities={currentLabelIntensities}
+                            className="ml-4"
+                            titleSize="xs"
+                        />
+                        <ReactionBlock
+                            title={t('summary.newReactions') + ':'}
+                            reactions={fresh}
+                            intensities={formData.newReactionsIntensities || {}}
+                            className="ml-4"
+                            titleSize="xs"
+                        />
                     </div>
                 );
             }

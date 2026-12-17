@@ -19,6 +19,7 @@ import { useTranslation } from "../i18n/i18n-client";
 import Button from "./ui/Button";
 import ConnectionIntensityControl from "./ui/ConnectionIntensityControl";
 import ErrorBoundary from "./ui/ErrorBoundary";
+import { getReactionIntensity } from "../utils/networkAnalysis";
 
 import "reactflow/dist/style.css";
 import "./billiard-ball.css";
@@ -313,33 +314,7 @@ export default function ConnectionsMapClient({
       // Add selected behavioral reactions (up to 3)
       if (selected.behavioral && selected.behavioral.length > 0) {
         selected.behavioral.forEach((reaction, index) => {
-          // Find the intensity from the appropriate category
-          let intensity = 1;
-          const behavioralCategories = [
-            {
-              key: "behaviorReactions",
-              intensities: formData.behaviorReactionsIntensities || {},
-            },
-            {
-              key: "thoughtManagementReactions",
-              intensities: formData.thoughtManagementReactionsIntensities || {},
-            },
-            {
-              key: "feelingManagementReactions",
-              intensities: formData.feelingManagementReactionsIntensities || {},
-            },
-            {
-              key: "socialBehaviorReactions",
-              intensities: formData.socialBehaviorReactionsIntensities || {},
-            },
-          ];
-
-          for (const category of behavioralCategories) {
-            if (category.intensities[reaction]) {
-              intensity = category.intensities[reaction];
-              break;
-            }
-          }
+          const intensity = getReactionIntensity(formData, reaction);
 
           nodeData.push({
             id: `selected-behavioral-${index}`,
@@ -430,10 +405,8 @@ export default function ConnectionsMapClient({
     formData.gedankenReactionsIntensities,
     formData.gefuehleReactionsIntensities,
     formData.koerperReactionsIntensities,
-    formData.behaviorReactionsIntensities,
-    formData.thoughtManagementReactionsIntensities,
-    formData.feelingManagementReactionsIntensities,
-    formData.socialBehaviorReactionsIntensities,
+    formData.currentReactionsIntensities,
+    formData.newReactionsIntensities,
   ]);
 
   // Sync edges with connections state with validation
@@ -805,14 +778,11 @@ ConnectionsMapClient.propTypes = {
     gefuehleReactionsIntensities: PropTypes.object,
     koerperReactions: PropTypes.array,
     koerperReactionsIntensities: PropTypes.object,
-    behaviorReactions: PropTypes.array,
-    behaviorReactionsIntensities: PropTypes.object,
-    thoughtManagementReactions: PropTypes.array,
-    thoughtManagementReactionsIntensities: PropTypes.object,
-    feelingManagementReactions: PropTypes.array,
-    feelingManagementReactionsIntensities: PropTypes.object,
-    socialBehaviorReactions: PropTypes.array,
-    socialBehaviorReactionsIntensities: PropTypes.object,
+    currentReactions: PropTypes.array,
+    currentReactionsIntensities: PropTypes.object,
+    reactionHelpfulness: PropTypes.object,
+    newReactions: PropTypes.array,
+    newReactionsIntensities: PropTypes.object,
     selectedReactionsForResults: PropTypes.shape({
       gedanken: PropTypes.string,
       gefuehle: PropTypes.string,

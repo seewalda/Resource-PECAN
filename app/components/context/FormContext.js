@@ -17,14 +17,11 @@ export function FormProvider({ children }) {
         gefuehleReactionsIntensities: {}, // Third step - feeling reaction intensities
         koerperReactions: [], // Fourth step - body-related reactions (max 5)
         koerperReactionsIntensities: {}, // Fourth step - body reaction intensities
-        behaviorReactions: [], // Fifth step - behavioral reactions
-        behaviorReactionsIntensities: {}, // Fifth step - behavioral reaction intensities
-        thoughtManagementReactions: [], // Fifth step - thought management reactions
-        thoughtManagementReactionsIntensities: {}, // Fifth step - thought management reaction intensities
-        feelingManagementReactions: [], // Fifth step - feeling management reactions
-        feelingManagementReactionsIntensities: {}, // Fifth step - feeling management reaction intensities
-        socialBehaviorReactions: [], // Fifth step - social behavior reactions
-        socialBehaviorReactionsIntensities: {}, // Fifth step - social behavior reaction intensities
+        currentReactions: [], // Fifth step, part 1 - current reactions
+        currentReactionsIntensities: {}, // Fifth step, part 1 - how often each reaction is shown
+        reactionHelpfulness: {}, // Fifth step, part 2 - reaction -> short | long | both | neither
+        newReactions: [], // Fifth step, part 3 - new helpful reactions
+        newReactionsIntensities: {}, // Fifth step, part 3 - how often each new reaction is shown
         selectedReactionsForResults: { // Sixth step - selected reactions for final results
             gedanken: '',
             gefuehle: '',
@@ -71,11 +68,7 @@ export function FormProvider({ children }) {
         if (formData.gefuehleReactions.length === 0) return 3;
         if (formData.koerperReactions.length === 0) return 4;
 
-        const hasReactions = formData.behaviorReactions.length > 0 ||
-            formData.thoughtManagementReactions.length > 0 ||
-            formData.feelingManagementReactions.length > 0 ||
-            formData.socialBehaviorReactions.length > 0;
-        if (!hasReactions) return 5;
+        if (formData.currentReactions.length === 0) return 5;
 
         return 7; // All steps accessible including connections step
     };
@@ -139,14 +132,11 @@ export function FormProvider({ children }) {
                 gefuehleReactionsIntensities: importedData.gefuehleReactionsIntensities || {},
                 koerperReactions: importedData.koerperReactions || [],
                 koerperReactionsIntensities: importedData.koerperReactionsIntensities || {},
-                behaviorReactions: importedData.behaviorReactions || [],
-                behaviorReactionsIntensities: importedData.behaviorReactionsIntensities || {},
-                thoughtManagementReactions: importedData.thoughtManagementReactions || [],
-                thoughtManagementReactionsIntensities: importedData.thoughtManagementReactionsIntensities || {},
-                feelingManagementReactions: importedData.feelingManagementReactions || [],
-                feelingManagementReactionsIntensities: importedData.feelingManagementReactionsIntensities || {},
-                socialBehaviorReactions: importedData.socialBehaviorReactions || [],
-                socialBehaviorReactionsIntensities: importedData.socialBehaviorReactionsIntensities || {},
+                currentReactions: importedData.currentReactions || [],
+                currentReactionsIntensities: importedData.currentReactionsIntensities || {},
+                reactionHelpfulness: importedData.reactionHelpfulness || {},
+                newReactions: importedData.newReactions || [],
+                newReactionsIntensities: importedData.newReactionsIntensities || {},
                 selectedReactionsForResults: importedData.selectedReactionsForResults || {
                     gedanken: '',
                     gefuehle: '',
@@ -251,14 +241,11 @@ export function FormProvider({ children }) {
             gefuehleReactionsIntensities: {},
             koerperReactions: [],
             koerperReactionsIntensities: {},
-            behaviorReactions: [],
-            behaviorReactionsIntensities: {},
-            thoughtManagementReactions: [],
-            thoughtManagementReactionsIntensities: {},
-            feelingManagementReactions: [],
-            feelingManagementReactionsIntensities: {},
-            socialBehaviorReactions: [],
-            socialBehaviorReactionsIntensities: {},
+            currentReactions: [],
+            currentReactionsIntensities: {},
+            reactionHelpfulness: {},
+            newReactions: [],
+            newReactionsIntensities: {},
             selectedReactionsForResults: {
                 gedanken: '',
                 gefuehle: '',

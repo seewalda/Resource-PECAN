@@ -20,7 +20,8 @@ const ReactionCategory = ({
     minLabel, // Custom min label for the intensity slider
     maxLabel, // Custom max label for the intensity slider
     checkCrossCategoryDuplicates = false,
-    crossCategoryCheck = []
+    crossCategoryCheck = [],
+    onRemove // Optional: called with the removed reaction, e.g. to clean up related data
 }) => {
     const { t } = useTranslation();
     const [newReaction, setNewReaction] = useState('');
@@ -72,6 +73,10 @@ const ReactionCategory = ({
             delete newIntensities[reactionToRemove];
             updateFormData(`${category}Intensities`, newIntensities);
         }
+
+        if (onRemove) {
+            onRemove(reactionToRemove);
+        }
     };
 
     const handleReactionIntensityChange = (reaction, intensity) => {
@@ -89,7 +94,7 @@ const ReactionCategory = ({
     return (
         <div className='mb-6'>
             <h3 className="text-xl font-bold mb-2">{label}</h3>
-            {infoText && <p className="mb-4">{infoText}</p>}
+            {infoText && <div className="mb-4">{infoText}</div>}
             <p className="text-gray-600 mb-4 italic">{example}</p>
 
             {currentReactions.length > 0 && (
@@ -192,7 +197,7 @@ const ReactionCategory = ({
 ReactionCategory.propTypes = {
     category: PropTypes.string.isRequired,
     label: PropTypes.string.isRequired,
-    infoText: PropTypes.string, // New prop for intro text
+    infoText: PropTypes.node, // Intro text (string or JSX)
     example: PropTypes.string.isRequired,
     formData: PropTypes.object.isRequired,
     updateFormData: PropTypes.func.isRequired,
@@ -203,7 +208,8 @@ ReactionCategory.propTypes = {
     minLabel: PropTypes.string, // Custom min label for the intensity slider
     maxLabel: PropTypes.string, // Custom max label for the intensity slider
     checkCrossCategoryDuplicates: PropTypes.bool,
-    crossCategoryCheck: PropTypes.arrayOf(PropTypes.string)
+    crossCategoryCheck: PropTypes.arrayOf(PropTypes.string),
+    onRemove: PropTypes.func
 };
 
 export default ReactionCategory;

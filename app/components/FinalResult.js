@@ -17,6 +17,7 @@ import Overlay from "./ui/Overlay";
 import dynamic from "next/dynamic";
 import {
   calculateNetworkAnalysis,
+  getReactionIntensity,
   getTherapyOrder,
 } from "../utils/networkAnalysis";
 import { useIsEmbedded } from "../utils/sosciBridge";
@@ -175,33 +176,7 @@ export default function FinalResult() {
       selectedReactions.behavioral.length > 0
     ) {
       selectedReactions.behavioral.forEach((reaction, index) => {
-        // Find the intensity from the appropriate category
-        let intensity = 1;
-        const behavioralCategories = [
-          {
-            key: "behaviorReactions",
-            intensities: formData.behaviorReactionsIntensities || {},
-          },
-          {
-            key: "thoughtManagementReactions",
-            intensities: formData.thoughtManagementReactionsIntensities || {},
-          },
-          {
-            key: "feelingManagementReactions",
-            intensities: formData.feelingManagementReactionsIntensities || {},
-          },
-          {
-            key: "socialBehaviorReactions",
-            intensities: formData.socialBehaviorReactionsIntensities || {},
-          },
-        ];
-
-        for (const category of behavioralCategories) {
-          if (category.intensities[reaction]) {
-            intensity = category.intensities[reaction];
-            break;
-          }
-        }
+        const intensity = getReactionIntensity(formData, reaction);
 
         allNodes.push({
           id: `selected-behavioral-${index}`,
@@ -253,29 +228,29 @@ export default function FinalResult() {
         }
       );
     }
-    // Step 5: Verhaltensreaktionen
-    const behaviorCategories = [
-      { key: "behaviorReactionsIntensities", label: "Verhalten" },
-      {
-        key: "thoughtManagementReactionsIntensities",
-        label: "Reaktion Gedanken",
-      },
-      {
-        key: "feelingManagementReactionsIntensities",
-        label: "Reaktion Gefühle",
-      },
-      { key: "socialBehaviorReactionsIntensities", label: "Reaktion Sozial" },
-    ];
-    behaviorCategories.forEach((cat) => {
-      if (formData[cat.key]) {
-        Object.entries(formData[cat.key]).forEach(([reaction, intensity]) => {
-          stepData.push({
-            Kategorie: cat.label,
-            Reaktion: reaction,
-            Intensität: intensity,
-          });
-        });
-      }
+    // Step 5: Reaktionen (aktuelle mit Einordnung, neue hilfreiche)
+    const helpfulnessLabels = {
+      short: "kurzfristig hilfreich",
+      long: "langfristig hilfreich",
+      both: "kurz- und langfristig hilfreich",
+      neither: "weder kurz- noch langfristig hilfreich",
+    };
+    (formData.currentReactions || []).forEach((reaction) => {
+      const type = formData.reactionHelpfulness?.[reaction];
+      stepData.push({
+        Kategorie: type
+          ? `Aktuelle Reaktion (${helpfulnessLabels[type]})`
+          : "Aktuelle Reaktion",
+        Reaktion: reaction,
+        Intensität: getReactionIntensity(formData, reaction),
+      });
+    });
+    (formData.newReactions || []).forEach((reaction) => {
+      stepData.push({
+        Kategorie: "Neue Reaktion",
+        Reaktion: reaction,
+        Intensität: getReactionIntensity(formData, reaction),
+      });
     });
 
     // Prepare CSV header for steps

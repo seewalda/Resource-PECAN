@@ -9,7 +9,7 @@
 
 import { useEffect, useState } from 'react';
 import { createExportData } from './dataValidation';
-import { buildNetworkNodes, calculateNetworkAnalysis, getTherapyOrder } from './networkAnalysis';
+import { buildNetworkNodes, calculateNetworkAnalysis, getReactionType, getTherapyOrder } from './networkAnalysis';
 
 // Nur diese Seite darf die Daten empfangen. Für einen anderen SoSci-Server beim Build
 // NEXT_PUBLIC_SOSCI_ORIGIN setzen (z. B. "https://umfragen.uni-beispiel.de").
@@ -30,21 +30,14 @@ const NODE_NAMES = {
     'selected-behavioral-2': 'Reaction3',
 };
 
-// Feld, in dem eine Reaktion in Schritt 5 eingetragen wurde → Reaktionstyp
-const REACTION_TYPES = [
-    ['behaviorReactions', 'behavioral'],
-    ['thoughtManagementReactions', 'cognitive'],
-    ['feelingManagementReactions', 'affective'],
-    ['socialBehaviorReactions', 'social'],
-];
-
 /**
  * Einzelwerte je Knoten:
  *   Nodes_<Name>_First_PECAN   – Text des Knotens
  *   Nodes_<Name>_First_PECAN1  – Stärke des Erlebens / Häufigkeit der Reaktion (1–10)
  *   Nodes_<Name>_First_PECAN2  – Anzahl abgehender Verbindungen
  *   Nodes_<Name>_First_PECAN3  – Intensität abgehender Verbindungen (Summe = Zentralität)
- *   Nodes_ReactionX_First_PECANType – behavioral / cognitive / affective / social
+ *   Nodes_ReactionX_First_PECANType – Einordnung aus Schritt 5: short / long / both / neither,
+ *                                     oder new (neue hilfreiche Reaktion)
  * Nicht vorhandene Knoten bleiben leer. Verbindungswerte bleiben leer, solange der
  * Schritt "Verbindungen" noch nicht erreicht wurde.
  */
@@ -77,8 +70,7 @@ function buildNodeFields(formData, connections, maxStepReached) {
         }
 
         if (node.category === 'behavioral') {
-            const match = REACTION_TYPES.find(([key]) => (formData[key] || []).includes(node.fullName));
-            fields[`${prefix}Type`] = match ? match[1] : '';
+            fields[`${prefix}Type`] = getReactionType(formData, node.fullName);
         }
     });
 

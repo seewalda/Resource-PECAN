@@ -6,6 +6,7 @@ import PreviousAnswersSummary from './ui/PreviousAnswersSummary';
 import Button from './ui/Button';
 import ReactionSelector from './ui/ReactionSelector';
 import { useState, useEffect } from 'react';
+import { getNetworkEligibleReactions } from '../utils/networkAnalysis';
 
 export default function Step6() {
     const { formData, updateFormData, exportData, nextStep } = useFormContext();
@@ -59,24 +60,17 @@ export default function Step6() {
             }
         });
 
-        // Handle behavioral reactions - always use checkboxes except when only one reaction
-        const behavioralCategories = [
-            { key: 'behaviorReactions', intensities: formData.behaviorReactionsIntensities || {} },
-            { key: 'thoughtManagementReactions', intensities: formData.thoughtManagementReactionsIntensities || {} },
-            { key: 'feelingManagementReactions', intensities: formData.feelingManagementReactionsIntensities || {} },
-            { key: 'socialBehaviorReactions', intensities: formData.socialBehaviorReactionsIntensities || {} }
-        ];
+        // Handle behavioral reactions - only long-term helpful ones (long/both) and new ones may enter the network
+        const allBehavioralReactions = getNetworkEligibleReactions(formData);
 
-        const allBehavioralReactions = [];
-        behavioralCategories.forEach(category => {
-            const reactions = formData[category.key] || [];
-            reactions.forEach(reaction => {
-                allBehavioralReactions.push({
-                    reaction,
-                    intensity: category.intensities[reaction] || 0
-                });
-            });
-        });
+        // Drop earlier selections that are no longer eligible (e.g. reclassified or removed in step 5)
+        const eligibleNames = allBehavioralReactions.map(item => item.reaction);
+        const previousBehavioral = newSelectedReactions.behavioral || [];
+        const stillEligible = previousBehavioral.filter(reaction => eligibleNames.includes(reaction));
+        if (stillEligible.length !== previousBehavioral.length) {
+            newSelectedReactions.behavioral = stillEligible;
+            hasChanges = true;
+        }
 
         if (allBehavioralReactions.length > 0) {
             if (!newSelectedReactions.behavioral || newSelectedReactions.behavioral.length === 0) {
@@ -96,8 +90,8 @@ export default function Step6() {
     }, [formData.selectedReactionsForResults,
     formData.gedankenReactions, formData.gefuehleReactions, formData.koerperReactions,
     formData.gedankenReactionsIntensities, formData.gefuehleReactionsIntensities, formData.koerperReactionsIntensities,
-    formData.behaviorReactions, formData.thoughtManagementReactions, formData.feelingManagementReactions, formData.socialBehaviorReactions,
-    formData.behaviorReactionsIntensities, formData.thoughtManagementReactionsIntensities, formData.feelingManagementReactionsIntensities, formData.socialBehaviorReactionsIntensities]);
+    formData.currentReactions, formData.newReactions, formData.reactionHelpfulness,
+    formData.currentReactionsIntensities, formData.newReactionsIntensities]);
 
     const handleReactionSelect = (category, reaction) => {
         setSelectedReactions(prev => ({
@@ -125,12 +119,7 @@ export default function Step6() {
         });
 
         // Check behavioral reactions - if there are any, at least one should be selected
-        const allBehavioralReactions = [
-            ...(formData.behaviorReactions || []),
-            ...(formData.thoughtManagementReactions || []),
-            ...(formData.feelingManagementReactions || []),
-            ...(formData.socialBehaviorReactions || [])
-        ];
+        const allBehavioralReactions = getNetworkEligibleReactions(formData);
         const behavioralValidation = allBehavioralReactions.length === 0 ||
             (selectedReactions.behavioral && selectedReactions.behavioral.length > 0);
 
@@ -207,25 +196,12 @@ export default function Step6() {
     };
 
     const renderBehavioralReactionsSelector = () => {
-        // Gather all behavioral reactions from different categories
-        const behavioralCategories = [
-            { key: 'behaviorReactions', title: t('summary.behavior', 'Behavior'), intensities: formData.behaviorReactionsIntensities || {} },
-            { key: 'thoughtManagementReactions', title: t('summary.thoughtManagement', 'Thought Management'), intensities: formData.thoughtManagementReactionsIntensities || {} },
-            { key: 'feelingManagementReactions', title: t('summary.feelingManagement', 'Feeling Management'), intensities: formData.feelingManagementReactionsIntensities || {} },
-            { key: 'socialBehaviorReactions', title: t('summary.socialBehavior', 'Social Behavior'), intensities: formData.socialBehaviorReactionsIntensities || {} }
-        ];
-
-        const allBehavioralReactions = [];
-        behavioralCategories.forEach(category => {
-            const reactions = formData[category.key] || [];
-            reactions.forEach(reaction => {
-                allBehavioralReactions.push({
-                    reaction,
-                    category: category.title,
-                    intensity: category.intensities[reaction] || 0
-                });
-            });
-        });
+        // Only long-term helpful (long/both) and new reactions can be chosen for the network
+        const allBehavioralReactions = getNetworkEligibleReactions(formData).map(item => ({
+            reaction: item.reaction,
+            category: t(`summary.reactionTypes.${item.type}`),
+            intensity: item.intensity
+        }));
 
         if (allBehavioralReactions.length === 0) return null;
 

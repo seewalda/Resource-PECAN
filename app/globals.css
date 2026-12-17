@@ -100,3 +100,18 @@ body {
     background: #d1d5db;
   }
 }
+/* Reaktionsseite: Schritt 2 und 3 werden nacheinander eingeblendet */
+.reveal-section {
+  animation: reveal-section 0.5s ease both;
+}
+
+@keyframes reveal-section {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    animation: none;
+  }
+}

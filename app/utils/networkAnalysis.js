@@ -3,6 +3,52 @@
  * 1:1 aus FinalResult.js ausgelagert, damit dieselbe Berechnung auch für die SoSci-Übertragung genutzt werden kann.
  */
 
+/*
+ * Reaktionen aus Schritt 5 (Reaktionsseite):
+ *   currentReactions   – Schritt 1: aktuelle Reaktionen (+ currentReactionsIntensities)
+ *   reactionHelpfulness – Schritt 2: Einordnung je aktueller Reaktion: short | long | both | neither
+ *   newReactions       – Schritt 3: neue hilfreiche Reaktionen (+ newReactionsIntensities)
+ */
+export const REACTION_GROUPS = ["currentReactions", "newReactions"];
+export const HELPFULNESS_TYPES = ["short", "long", "both", "neither"];
+
+// Häufigkeit (1–10) einer Reaktion, egal aus welchem Schritt
+export function getReactionIntensity(formData, reaction) {
+  for (const key of REACTION_GROUPS) {
+    const value = formData[`${key}Intensities`]?.[reaction];
+    if (value) return value;
+  }
+  return 1;
+}
+
+// Typ einer Reaktion: "new" (Schritt 3) oder die Einordnung aus Schritt 2 ("" wenn unbekannt)
+export function getReactionType(formData, reaction) {
+  if ((formData.newReactions || []).includes(reaction)) return "new";
+  if ((formData.currentReactions || []).includes(reaction)) {
+    return formData.reactionHelpfulness?.[reaction] || "";
+  }
+  return "";
+}
+
+// Reaktionen, die ins Netzwerk dürfen: langfristig hilfreich, beides, sowie alle neuen
+export function getNetworkEligibleReactions(formData) {
+  const current = (formData.currentReactions || [])
+    .filter((reaction) =>
+      ["long", "both"].includes(formData.reactionHelpfulness?.[reaction])
+    )
+    .map((reaction) => ({
+      reaction,
+      type: formData.reactionHelpfulness[reaction],
+      intensity: getReactionIntensity(formData, reaction),
+    }));
+  const fresh = (formData.newReactions || []).map((reaction) => ({
+    reaction,
+    type: "new",
+    intensity: getReactionIntensity(formData, reaction),
+  }));
+  return [...current, ...fresh];
+}
+
 // Calculate network analysis data for each element
 export function calculateNetworkAnalysis(formData, connections) {
   const allNodes = buildNetworkNodes(formData);
@@ -168,33 +214,7 @@ export function buildNetworkNodes(formData) {
     selectedReactions.behavioral.length > 0
   ) {
     selectedReactions.behavioral.forEach((reaction, index) => {
-      // Find the intensity from the appropriate category
-      let intensity = 1;
-      const behavioralCategories = [
-        {
-          key: "behaviorReactions",
-          intensities: formData.behaviorReactionsIntensities || {},
-        },
-        {
-          key: "thoughtManagementReactions",
-          intensities: formData.thoughtManagementReactionsIntensities || {},
-        },
-        {
-          key: "feelingManagementReactions",
-          intensities: formData.feelingManagementReactionsIntensities || {},
-        },
-        {
-          key: "socialBehaviorReactions",
-          intensities: formData.socialBehaviorReactionsIntensities || {},
-        },
-      ];
-
-      for (const category of behavioralCategories) {
-        if (category.intensities[reaction]) {
-          intensity = category.intensities[reaction];
-          break;
-        }
-      }
+      const intensity = getReactionIntensity(formData, reaction);
 
       allNodes.push({
         id: `selected-behavioral-${index}`,

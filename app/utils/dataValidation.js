@@ -17,14 +17,11 @@ const EXPECTED_STRUCTURE = {
     gefuehleReactionsIntensities: 'object',
     koerperReactions: 'array',
     koerperReactionsIntensities: 'object',
-    behaviorReactions: 'array',
-    behaviorReactionsIntensities: 'object',
-    thoughtManagementReactions: 'array',
-    thoughtManagementReactionsIntensities: 'object',
-    feelingManagementReactions: 'array',
-    feelingManagementReactionsIntensities: 'object',
-    socialBehaviorReactions: 'array',
-    socialBehaviorReactionsIntensities: 'object',
+    currentReactions: 'array',
+    currentReactionsIntensities: 'object',
+    reactionHelpfulness: 'object',
+    newReactions: 'array',
+    newReactionsIntensities: 'object',
     selectedReactionsForResults: {
         gedanken: 'string',
         gefuehle: 'string',
@@ -87,10 +84,8 @@ export function validateImportData(data) {
         'gedankenReactions',
         'gefuehleReactions',
         'koerperReactions',
-        'behaviorReactions',
-        'thoughtManagementReactions',
-        'feelingManagementReactions',
-        'socialBehaviorReactions'
+        'currentReactions',
+        'newReactions'
     ];
 
     for (const field of reactionArrayFields) {
@@ -104,10 +99,9 @@ export function validateImportData(data) {
         'gedankenReactionsIntensities',
         'gefuehleReactionsIntensities',
         'koerperReactionsIntensities',
-        'behaviorReactionsIntensities',
-        'thoughtManagementReactionsIntensities',
-        'feelingManagementReactionsIntensities',
-        'socialBehaviorReactionsIntensities'
+        'currentReactionsIntensities',
+        'newReactionsIntensities',
+        'reactionHelpfulness'
     ];
 
     for (const field of intensityFields) {
@@ -181,14 +175,11 @@ export function sanitizeImportData(data) {
         gefuehleReactionsIntensities: data.gefuehleReactionsIntensities || {},
         koerperReactions: Array.isArray(data.koerperReactions) ? data.koerperReactions : [],
         koerperReactionsIntensities: data.koerperReactionsIntensities || {},
-        behaviorReactions: Array.isArray(data.behaviorReactions) ? data.behaviorReactions : [],
-        behaviorReactionsIntensities: data.behaviorReactionsIntensities || {},
-        thoughtManagementReactions: Array.isArray(data.thoughtManagementReactions) ? data.thoughtManagementReactions : [],
-        thoughtManagementReactionsIntensities: data.thoughtManagementReactionsIntensities || {},
-        feelingManagementReactions: Array.isArray(data.feelingManagementReactions) ? data.feelingManagementReactions : [],
-        feelingManagementReactionsIntensities: data.feelingManagementReactionsIntensities || {},
-        socialBehaviorReactions: Array.isArray(data.socialBehaviorReactions) ? data.socialBehaviorReactions : [],
-        socialBehaviorReactionsIntensities: data.socialBehaviorReactionsIntensities || {},
+        currentReactions: Array.isArray(data.currentReactions) ? data.currentReactions : [],
+        currentReactionsIntensities: data.currentReactionsIntensities || {},
+        reactionHelpfulness: data.reactionHelpfulness || {},
+        newReactions: Array.isArray(data.newReactions) ? data.newReactions : [],
+        newReactionsIntensities: data.newReactionsIntensities || {},
         selectedReactionsForResults: {
             gedanken: data.selectedReactionsForResults?.gedanken || '',
             gefuehle: data.selectedReactionsForResults?.gefuehle || '',
@@ -228,14 +219,11 @@ export function createExportData(formData, connections, currentStep) {
         gefuehleReactionsIntensities: formData.gefuehleReactionsIntensities || {},
         koerperReactions: formData.koerperReactions || [],
         koerperReactionsIntensities: formData.koerperReactionsIntensities || {},
-        behaviorReactions: formData.behaviorReactions || [],
-        behaviorReactionsIntensities: formData.behaviorReactionsIntensities || {},
-        thoughtManagementReactions: formData.thoughtManagementReactions || [],
-        thoughtManagementReactionsIntensities: formData.thoughtManagementReactionsIntensities || {},
-        feelingManagementReactions: formData.feelingManagementReactions || [],
-        feelingManagementReactionsIntensities: formData.feelingManagementReactionsIntensities || {},
-        socialBehaviorReactions: formData.socialBehaviorReactions || [],
-        socialBehaviorReactionsIntensities: formData.socialBehaviorReactionsIntensities || {},
+        currentReactions: formData.currentReactions || [],
+        currentReactionsIntensities: formData.currentReactionsIntensities || {},
+        reactionHelpfulness: formData.reactionHelpfulness || {},
+        newReactions: formData.newReactions || [],
+        newReactionsIntensities: formData.newReactionsIntensities || {},
         selectedReactionsForResults: formData.selectedReactionsForResults || {
             gedanken: '',
             gefuehle: '',
