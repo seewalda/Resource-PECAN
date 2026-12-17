@@ -82,7 +82,7 @@ export default {
       "Please indicate which thought burdens you the most. If you are burdened by multiple thoughts, you have the option to specify several thoughts.",
     reactionsLabel: "Which thoughts burden you in relation to your problem?",
     reactionsExample:
-      'Example: "I\'ll never manage this", "I\'m too stupid for this"',
+      "Example: “I'll embarrass myself”, “Everyone will notice how nervous I am”",
     addReactionPlaceholder: "Enter thoughts",
     intensityLabel: "How strongly do you feel burdened by this thought?",
   },
@@ -93,7 +93,7 @@ export default {
     reactionsLabel:
       "Which feelings burden you in relation to your problem?",
     reactionsExample:
-      "Example: Anger, Sadness, Anxiety, Overwhelm, Hopelessness",
+      "Example: Fear, Shame, Nervousness",
     addReactionPlaceholder: "Enter a feeling",
     intensityLabel: "How strongly do you feel burdened by this feeling?",
   },
@@ -103,7 +103,7 @@ export default {
       "Please indicate which bodily sensation burdens you the most. If you are burdened by multiple bodily sensations, you have the option to specify several bodily sensations.",
     reactionsLabel: "Which bodily sensations burden you in relation to your problem?",
     reactionsExample:
-      "Example: Muscle tension, fatigue, restlessness, nausea, headaches",
+      "Example: Pounding heart, trembling, sweating, nausea",
     addReactionPlaceholder: "Enter a body reaction",
     intensityLabel:
       "How strongly do you feel burdened by this bodily sensation?",
@@ -114,16 +114,16 @@ export default {
     infoTitle:
       "In the next step, we want to ask you how you react to your thoughts, feelings, and bodily sensations:",
     behaviorLabel: "How do you behave?",
-    behaviorExample: "Example: Distraction by watching series",
+    behaviorExample: "Example: Cancelling the presentation",
     behaviorPlaceholder: "Enter a reaction on behavioral level",
     thoughtManagementLabel: "How do you deal with the thoughts?",
-    thoughtManagementExample: "Example: Worrying",
+    thoughtManagementExample: "Example: Going over and over what could go wrong",
     thoughtManagementPlaceholder: "Enter a reaction on thought level",
     feelingManagementLabel: "How do you deal with the feelings?",
-    feelingManagementExample: "Example: Suppress feelings",
+    feelingManagementExample: "Example: Suppressing the fear",
     feelingManagementPlaceholder: "Enter a reaction on emotional level",
     socialBehaviorLabel: "How do you behave towards others?",
-    socialBehaviorExample: "Example: Neglect friendships",
+    socialBehaviorExample: "Example: Avoiding other people",
     socialBehaviorPlaceholder: "Enter a reaction on social level",
     intensityLabel: "How frequently do you show these reactions?",
   },

@@ -85,7 +85,7 @@ export default {
       "Bitte geben Sie an, welcher Gedanke Sie am meisten belastet. Wenn Sie durch mehrere Gedanken belastet sind, haben Sie die Möglichkeit mehrere Gedanken anzugeben.",
     reactionsLabel: "Welche Gedanken belasten Sie in Bezug auf Ihr Problem?",
     reactionsExample:
-      'Beispiel: „Ich schaffe das niemals", „Ich bin zu blöd dafür"',
+      "Beispiel: „Ich blamiere mich“, „Alle merken, wie nervös ich bin“",
     addReactionPlaceholder: "Ein Gedanke eingeben...",
     intensityLabel: "Wie stark fühlen Sie sich durch diesen Gedanken belastet?",
   },
@@ -96,7 +96,7 @@ export default {
     reactionsLabel:
       "Welche Gefühle belasten Sie in Bezug auf Ihr Problem?",
     reactionsExample:
-      "Beispiel: Wut, Traurigkeit, Angst, Überforderung, Hoffnungslosigkeit",
+      "Beispiel: Angst, Scham, Nervosität",
     addReactionPlaceholder: "Ein Gefühl eingeben...",
     intensityLabel: "Wie stark fühlen Sie sich durch dieses Gefühl belastet?",
   },
@@ -106,7 +106,7 @@ export default {
       "Bitte geben Sie an, welche Körperempfindung Sie am meisten belastet. Wenn Sie durch mehrere Körperempfindungen belastet sind, haben Sie die Möglichkeit mehrere Körperempfindungen anzugeben.",
     reactionsLabel: "Welche Körperempfindungen belasten Sie in Bezug auf Ihr Problem?",
     reactionsExample:
-      "Beispiel: Muskelverspannungen, Müdigkeit, Unruhe, Übelkeit, Kopfschmerzen",
+      "Beispiel: Herzklopfen, Zittern, Schwitzen, Übelkeit",
     addReactionPlaceholder: "Eine Körperreaktion eingeben...",
     intensityLabel:
       "Wie stark fühlen Sie sich durch diese Körperempfindung belastet?",
@@ -117,16 +117,16 @@ export default {
     infoTitle:
       "Im nächsten Schritt möchten wir Sie fragen, wie Sie auf Ihre Gedanken, Gefühle und Körperempfindungen reagieren: ",
     behaviorLabel: "Wie verhalten Sie sich?",
-    behaviorExample: "Beispiel: Ablenken mit Serie schauen",
+    behaviorExample: "Beispiel: Das Referat absagen",
     behaviorPlaceholder: "Reaktion auf Verhaltensebene eingeben...",
     thoughtManagementLabel: "Wie gehen Sie mit den Gedanken um?",
-    thoughtManagementExample: "Beispiel: Sorgen machen",
+    thoughtManagementExample: "Beispiel: Immer wieder durchgehen, was schiefgehen könnte",
     thoughtManagementPlaceholder: "Reaktion auf Gedankenebene eingeben…",
     feelingManagementLabel: "Wie gehen Sie mit den Gefühlen um?",
-    feelingManagementExample: "Beispiel: Gefühle unterdrücken",
+    feelingManagementExample: "Beispiel: Die Angst unterdrücken",
     feelingManagementPlaceholder: "Reaktion auf Gefühlsebene eingeben…",
     socialBehaviorLabel: "Wie verhalten Sie sich anderen gegenüber?",
-    socialBehaviorExample: "Beispiel: Freundschaften vernachlässigen",
+    socialBehaviorExample: "Beispiel: Anderen aus dem Weg gehen",
     socialBehaviorPlaceholder: "Reaktion auf Sozialer Ebene eingeben…",
     intensityLabel: "Wie häufig zeigen Sie diese Reaktionen?",
   },
