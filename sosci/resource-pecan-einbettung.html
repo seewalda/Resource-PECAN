@@ -1,0 +1,143 @@
+<!--
+  Resource PECAN in SoSci Survey einbetten – Code zum Kopieren
+  =====================================================
+
+  Einrichtung in SoSci Survey:
+
+  1. Fragenkatalog → neue Rubrik (z. B. "MP") → neue Frage vom Typ "Interne Variablen",
+     Kennung MP01. Sechs Variablen anlegen, in dieser Reihenfolge (Beschreibung frei wählbar):
+       MP01_01  json      – vollständiger Stand als JSON (in Resource PECAN wieder importierbar)
+       MP01_02  lastStep  – höchster erreichter Schritt (8 = Ergebnisseite gesehen)
+       MP01_03  therapy1  – zuerst zu verändernde Reaktion
+       MP01_04  therapy2  – danach zu verändernde Reaktion (leer, wenn es keine gibt)
+       MP01_05  therapy3  – zuletzt zu verändernde Reaktion (leer, wenn es keine gibt)
+       MP01_06  scores    – Häufigkeit, Zentralität, Rangwerte, Gesamtbewertung als JSON
+
+  1b. In derselben Rubrik eine zweite Frage vom Typ "Interne Variablen" anlegen,
+     Kennung MP02. 27 Variablen anlegen, GENAU in dieser Reihenfolge
+     (als Beschreibung den Variablennamen eintragen):
+       MP02_01  Nodes_Thought_First_PECAN          Gedanke (Text)
+       MP02_02  Nodes_Thought_First_PECAN1         Stärke des Erlebens
+       MP02_03  Nodes_Thought_First_PECAN2         Anzahl abgehender Verbindungen
+       MP02_04  Nodes_Thought_First_PECAN3         Intensität abgehender Verbindungen (Summe)
+       MP02_05  Nodes_Feeling_First_PECAN          Gefühl (Text)
+       MP02_06  Nodes_Feeling_First_PECAN1         Stärke des Erlebens
+       MP02_07  Nodes_Feeling_First_PECAN2         Anzahl abgehender Verbindungen
+       MP02_08  Nodes_Feeling_First_PECAN3         Intensität abgehender Verbindungen (Summe)
+       MP02_09  Nodes_Body_First_PECAN             Körperempfindung (Text)
+       MP02_10  Nodes_Body_First_PECAN1            Stärke des Erlebens
+       MP02_11  Nodes_Body_First_PECAN2            Anzahl abgehender Verbindungen
+       MP02_12  Nodes_Body_First_PECAN3            Intensität abgehender Verbindungen (Summe)
+       MP02_13  Nodes_Reaction1_First_PECAN        Reaktion 1 (Text)
+       MP02_14  Nodes_Reaction1_First_PECAN1       Häufigkeit der Reaktion
+       MP02_15  Nodes_Reaction1_First_PECAN2       Anzahl abgehender Verbindungen
+       MP02_16  Nodes_Reaction1_First_PECAN3       Intensität abgehender Verbindungen (Summe)
+       MP02_17  Nodes_Reaction1_First_PECANType    Reaktionstyp (behavioral/cognitive/affective/social)
+       MP02_18  Nodes_Reaction2_First_PECAN        Reaktion 2 (Text)
+       MP02_19  Nodes_Reaction2_First_PECAN1       Häufigkeit der Reaktion
+       MP02_20  Nodes_Reaction2_First_PECAN2       Anzahl abgehender Verbindungen
+       MP02_21  Nodes_Reaction2_First_PECAN3       Intensität abgehender Verbindungen (Summe)
+       MP02_22  Nodes_Reaction2_First_PECANType    Reaktionstyp
+       MP02_23  Nodes_Reaction3_First_PECAN        Reaktion 3 (Text)
+       MP02_24  Nodes_Reaction3_First_PECAN1       Häufigkeit der Reaktion
+       MP02_25  Nodes_Reaction3_First_PECAN2       Anzahl abgehender Verbindungen
+       MP02_26  Nodes_Reaction3_First_PECAN3       Intensität abgehender Verbindungen (Summe)
+       MP02_27  Nodes_Reaction3_First_PECANType    Reaktionstyp
+     Leer bleiben: Knoten, die nicht ausgewählt wurden, und die Verbindungswerte (…2, …3),
+     solange der Schritt "Verbindungen" noch nicht erreicht wurde.
+
+  2. Fragenkatalog → in derselben Rubrik einen Text vom Typ "HTML-Code" anlegen
+     und alles ab "<iframe" bis einschließlich "</script>" hineinkopieren.
+
+  3. Fragebogen zusammenstellen → auf der gewünschten Seite in dieser Reihenfolge einfügen:
+       a) Fragen MP01 und MP02 (Interne Variablen) – müssen ÜBER dem HTML-Code stehen
+       b) den HTML-Code-Text aus Schritt 2
+
+  4. Testlauf starten, Resource PECAN durchklicken, "Weiter" drücken und im Datensatz prüfen,
+     ob MP01_01 … MP01_06 und MP02_01 … MP02_27 gefüllt sind.
+
+  Andere Kennungen? Dann unten unter FIELDS die Kennung rechts neben dem jeweiligen
+  Namen ersetzen. Der Name links muss genau so bleiben.
+
+  Hinweis: "Weiter" (und "Zurück") sind auf dieser Seite ausgeblendet, bis in Resource PECAN
+  die Ergebnisseite erreicht wurde. Ändern: STEP_TO_UNLOCK im Skript unten.
+
+  Falls Resource PECAN später unter einer anderen Adresse läuft (z. B. eine eigene Domain),
+  unten die iframe-Adresse (src) und TOOL_ORIGIN anpassen.
+
+  ===================== Ab hier kopieren =====================
+-->
+<iframe
+  id="resource-pecan-frame"
+  src="https://seewalda.github.io/Resource-PECAN/"
+  title="Resource PECAN"
+  style="width: 100%; height: 900px; border: 1px solid #ccc;"
+></iframe>
+
+<script type="text/javascript">
+(function () {
+  // Nur Nachrichten von dieser Adresse werden angenommen
+  var TOOL_ORIGIN = "https://seewalda.github.io";
+
+  // Links: Name des Werts aus Resource PECAN – rechts: Kennung der SoSci-Variable
+  var FIELDS = {
+    json: "MP01_01",
+    lastStep: "MP01_02",
+    therapy1: "MP01_03",
+    therapy2: "MP01_04",
+    therapy3: "MP01_05",
+    scores: "MP01_06",
+
+    Nodes_Thought_First_PECAN: "MP02_01",
+    Nodes_Thought_First_PECAN1: "MP02_02",
+    Nodes_Thought_First_PECAN2: "MP02_03",
+    Nodes_Thought_First_PECAN3: "MP02_04",
+    Nodes_Feeling_First_PECAN: "MP02_05",
+    Nodes_Feeling_First_PECAN1: "MP02_06",
+    Nodes_Feeling_First_PECAN2: "MP02_07",
+    Nodes_Feeling_First_PECAN3: "MP02_08",
+    Nodes_Body_First_PECAN: "MP02_09",
+    Nodes_Body_First_PECAN1: "MP02_10",
+    Nodes_Body_First_PECAN2: "MP02_11",
+    Nodes_Body_First_PECAN3: "MP02_12",
+    Nodes_Reaction1_First_PECAN: "MP02_13",
+    Nodes_Reaction1_First_PECAN1: "MP02_14",
+    Nodes_Reaction1_First_PECAN2: "MP02_15",
+    Nodes_Reaction1_First_PECAN3: "MP02_16",
+    Nodes_Reaction1_First_PECANType: "MP02_17",
+    Nodes_Reaction2_First_PECAN: "MP02_18",
+    Nodes_Reaction2_First_PECAN1: "MP02_19",
+    Nodes_Reaction2_First_PECAN2: "MP02_20",
+    Nodes_Reaction2_First_PECAN3: "MP02_21",
+    Nodes_Reaction2_First_PECANType: "MP02_22",
+    Nodes_Reaction3_First_PECAN: "MP02_23",
+    Nodes_Reaction3_First_PECAN1: "MP02_24",
+    Nodes_Reaction3_First_PECAN2: "MP02_25",
+    Nodes_Reaction3_First_PECAN3: "MP02_26",
+    Nodes_Reaction3_First_PECANType: "MP02_27"
+  };
+
+  // Schritt in Resource PECAN, ab dem "Weiter" erscheint (8 = Ergebnisseite erreicht)
+  var STEP_TO_UNLOCK = 8;
+
+  // "Weiter" (und "Zurück") ausblenden, bis das Netzwerk durchgeklickt wurde
+  SoSciTools.submitButtonsHide();
+
+  window.addEventListener("message", function (event) {
+    if (event.origin !== TOOL_ORIGIN) return;
+    var msg = event.data;
+    if (!msg || msg.source !== "resource-pecan" || !msg.payload) return;
+
+    for (var key in FIELDS) {
+      var input = document.getElementById(FIELDS[key]);
+      if (input && msg.payload[key] !== undefined) {
+        input.value = msg.payload[key];
+      }
+    }
+
+    if (Number(msg.payload.lastStep) >= STEP_TO_UNLOCK) {
+      SoSciTools.submitButtonsDisplay();
+    }
+  });
+})();
+</script>

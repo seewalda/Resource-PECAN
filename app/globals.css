@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --background: #efefef;
+  --foreground: #171717;
+  --card-background: #f9fafb;
+  --primary-color: #3b8bbe;
+  --primary-color-hover: #2e6b95;
+  --border-color: #e5e7eb;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom slider styles */
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Track styles - this will be overridden by the inline style for the gradient */
+.range-slider::-webkit-slider-track {
+  height: 8px;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.range-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+}
+
+/* Thumb/handle styles */
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.range-slider::-moz-range-thumb {
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Hover effects */
+.range-slider::-webkit-slider-thumb:hover {
+  background: var(--primary-color-hover);
+}
+
+.range-slider::-moz-range-thumb:hover {
+  background: var(--primary-color-hover);
+}
+
+/* Focus styles */
+.range-slider:focus {
+  outline: none;
+}
+
+.range-slider:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(59, 139, 190, 0.3);
+}
+
+.range-slider:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgba(59, 139, 190, 0.3);
+}
+
+/* Firefox-specific range slider progress styles */
+.range-slider::-moz-range-progress {
+  background: #3b8bbe;
+  height: 8px;
+  border-radius: 4px;
+}
+
+/* Fallback for browsers that don't support gradient backgrounds on range inputs */
+@supports not (background: linear-gradient(to right, #3b8bbe 0%, #3b8bbe 50%, #d1d5db 50%, #d1d5db 100%)) {
+  .range-slider {
+    background: #d1d5db;
+  }
+}
