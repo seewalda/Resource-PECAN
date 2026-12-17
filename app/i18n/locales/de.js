@@ -19,6 +19,28 @@ export default {
   stepIntro: {
     title: "Was ist ein Netzwerk? (Beispiel)",
     shortTitle: "Beispiel",
+    tableAlt:
+      "Billardtisch mit den Kugeln „Ich blamiere mich“, „Angst“ und „Herzklopfen“ sowie den Ressourcen „Bedürfnisse und Emotionen wahrnehmen“, „Trotz Angst hingehen und das Referat halten“ und „Gedanken wahrnehmen und ziehen lassen“",
+    nextPart: "Nächster Schritt",
+    prevPart: "Zurück",
+    balls: {
+      blamiere: "Ich blamiere mich",
+      angst: "Angst",
+      herzklopfen: "Herzklopfen",
+      beduerfnisse: "Bedürfnisse und Emotionen wahrnehmen",
+      referat: "Trotz Angst hingehen und das Referat halten",
+      gedanken: "Gedanken wahrnehmen und ziehen lassen",
+    },
+    point1:
+      "Im abgebildeten Beispiel hat eine Person von ihrem aktuellen Problem berichtet. Sie muss ein Referat schreiben, hat den Gedanken „Ich blamiere mich“, hat Angst und spürt einen schnellen Herzschlag.",
+    point2:
+      "Dieses Erleben haben wir als Billardkugeln auf einen Tisch gelegt. Daneben haben wir Kugeln für das gelegt, was der Person langfristig hilft, mit dem unangenehmen Erleben umzugehen. Zum Beispiel trotz Angst das Referat halten.",
+    point3:
+      "Wenn wir genau hinschauen, merken wir, dass „trotz Angst das Referat halten“ ziemlich zentral auf dem Billardtisch liegt. Wenn wir diese Kugel anspielen, könnte dies den Gedanken „Ich blamiere mich“, die Angst und das Herzklopfen langfristig beeinflussen.",
+    point4:
+      "In der Psychotherapie könnte es helfen, genau mit dieser Kugel anzufangen. Es wäre also sinnvoll, diese Ressource zuerst zu stärken und so die Belastungen zu reduzieren.",
+    point5:
+      "In den nächsten Schritten schauen wir auf Ihren Billardtisch und prüfen, welche Ressourcen wir bei Ihnen stärken möchten.",
   },
   step0: {
     title: "Willkommen zur Netzwerk-Erstellung",

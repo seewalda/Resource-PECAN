@@ -1,0 +1,168 @@
+/* Animated billiard table on the intro page ("Was ist ein Netzwerk? (Beispiel)").
+   Coordinates follow Bild_1_Billard_Table.png (620 x 555 px). */
+
+.intro-table {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 620 / 555;
+    container-type: inline-size;
+    background: #1f6b2a;
+    border-radius: 4% / 4.5%;
+    padding: 2.4%;
+    box-shadow: 0 0.4rem 1rem hsl(0 0% 0% / 0.25);
+}
+
+.intro-table__cloth {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 2.5cqw;
+    background: radial-gradient(120% 100% at 50% 40%, #3a9440 0%, #2e8236 55%, #276f2e 100%);
+    box-shadow: inset 0 0 0 0.25cqw hsl(120 40% 70% / 0.35), inset 0 0 3cqw hsl(0 0% 0% / 0.35);
+}
+
+/* Overlay layer that uses the original image's pixel coordinates */
+.intro-table__layer {
+    position: absolute;
+    inset: 0;
+}
+
+.intro-table__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* ---- Balls ---- */
+.intro-ball {
+    position: absolute;
+    width: 8.6%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    translate: 0 -1.5cqw;
+    transition: opacity 0.5s ease, translate 0.5s ease, filter 0.4s ease;
+}
+
+.intro-ball.is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.intro-ball.is-dimmed {
+    filter: saturate(0.5);
+    opacity: 0.55;
+}
+
+.intro-ball--cue {
+    width: 4.6%;
+}
+
+.intro-ball .billiard-ball {
+    width: 100%;
+}
+
+.intro-ball__label {
+    position: absolute;
+    bottom: calc(100% + 0.8cqw);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30cqw;
+    color: #fff;
+    font-weight: 700;
+    font-size: clamp(9px, 2.4cqw, 14px);
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 0 1px 2px hsl(0 0% 0% / 0.45);
+}
+
+.intro-ball--narrow .intro-ball__label {
+    width: 18cqw;
+}
+
+/* Brighter, glossier shading than the default ball, closer to the reference image */
+.intro-table .intro-ball .billiard-ball {
+    background-image: radial-gradient(90% 90% at 32% 28%,
+            hsl(0 0% 100% / 0.85) 0%,
+            hsl(0 0% 100% / 0.25) 14%,
+            hsl(0 0% 100% / 0) 32%,
+            hsl(0 0% 0% / 0.15) 65%,
+            hsl(0 0% 0% / 0.45) 100%);
+    box-shadow: -0.6cqw 0.9cqw 1.2cqw hsl(0 0% 0% / 0.4);
+}
+
+/* Colors matched to the reference image */
+.billiard-ball[data-snooker="intro-orange"] { --_color: hsl(30 95% 50%); }
+.billiard-ball[data-snooker="intro-blue"]   { --_color: hsl(222 80% 45%); }
+.billiard-ball[data-snooker="intro-red"]    { --_color: hsl(358 80% 48%); }
+.billiard-ball[data-snooker="intro-pink"]   { --_color: hsl(318 65% 48%); }
+.billiard-ball[data-snooker="intro-purple"] { --_color: hsl(275 60% 38%); }
+.billiard-ball[data-snooker="intro-cyan"]   { --_color: hsl(186 65% 52%); }
+
+/* Pulsing ring around the central resource ball */
+.intro-ball.is-highlighted .billiard-ball::after {
+    content: "";
+    position: absolute;
+    inset: -18%;
+    border-radius: 50%;
+    border: 0.5cqw solid hsl(55 100% 75%);
+    animation: intro-pulse 1.6s ease-out infinite;
+}
+
+@keyframes intro-pulse {
+    0%   { transform: scale(0.85); opacity: 0.9; }
+    100% { transform: scale(1.35); opacity: 0; }
+}
+
+/* ---- SVG parts: influence arrows, aim line, cue ---- */
+.intro-arrows,
+.intro-aim,
+.intro-cue {
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.7s ease;
+}
+
+.intro-arrows.is-visible,
+.intro-aim.is-visible {
+    opacity: 1;
+}
+
+.intro-cue {
+    transform: translate(18px, 50px);
+}
+
+.intro-cue.is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* ---- Explanation text ---- */
+.intro-paragraph {
+    animation: intro-fade-in 0.5s ease both;
+}
+
+@keyframes intro-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-ball,
+    .intro-arrows,
+    .intro-aim,
+    .intro-cue {
+        transition: none;
+    }
+    .intro-ball {
+        translate: none;
+    }
+    .intro-cue {
+        transform: none;
+    }
+    .intro-paragraph,
+    .intro-ball.is-highlighted .billiard-ball::after {
+        animation: none;
+    }
+}

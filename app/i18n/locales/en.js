@@ -19,7 +19,28 @@ export default {
   stepIntro: {
     title: "What is a Network? (Example)",
     shortTitle: "Example",
-    image: "network-example-en.png",
+    tableAlt:
+      "Billiard table with the balls “I'll embarrass myself”, “Fear” and “Pounding heart” and the resources “Noticing needs and emotions”, “Going despite the fear and giving the presentation” and “Noticing thoughts and letting them go”",
+    nextPart: "Next step",
+    prevPart: "Back",
+    balls: {
+      blamiere: "I'll embarrass myself",
+      angst: "Fear",
+      herzklopfen: "Pounding heart",
+      beduerfnisse: "Noticing needs and emotions",
+      referat: "Going despite the fear and giving the presentation",
+      gedanken: "Noticing thoughts and letting them go",
+    },
+    point1:
+      "In this example, a person described their current problem. They have to prepare a presentation, have the thought “I'll embarrass myself”, feel afraid and notice their heart beating fast.",
+    point2:
+      "We have placed these experiences as billiard balls on a table. Next to them, we placed balls for what helps the person cope with these unpleasant experiences in the long run. For example, giving the presentation despite the fear.",
+    point3:
+      "If we look closely, we notice that “giving the presentation despite the fear” lies quite centrally on the billiard table. If we play this ball, it could influence the thought “I'll embarrass myself”, the fear and the pounding heart in the long run.",
+    point4:
+      "In psychotherapy, it could help to start with exactly this ball. So it would make sense to strengthen this resource first and thereby reduce the burden.",
+    point5:
+      "In the next steps, we will look at your billiard table and find out which of your resources we want to strengthen.",
   },
   step0: {
     title: "Welcome to Network Creation",
