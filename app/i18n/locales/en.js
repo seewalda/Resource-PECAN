@@ -20,27 +20,27 @@ export default {
     title: "What is a Network? (Example)",
     shortTitle: "Example",
     tableAlt:
-      "Billiard table with the balls “I'll embarrass myself”, “Fear” and “Pounding heart” and the resources “Noticing needs and emotions”, “Going despite the fear and giving the presentation” and “Noticing thoughts and letting them go”",
+      "Billiard table with the balls “I'll embarrass myself”, “Fear” and “Pounding heart” and the resources “Allowing the fear”, “Giving the presentation despite the fear” and “Noticing thoughts and letting them go”",
     nextPart: "Next step",
     prevPart: "Back",
     balls: {
       blamiere: "I'll embarrass myself",
       angst: "Fear",
       herzklopfen: "Pounding heart",
-      beduerfnisse: "Noticing needs and emotions",
-      referat: "Going despite the fear and giving the presentation",
+      beduerfnisse: "Allowing the fear",
+      referat: "Giving the presentation despite the fear",
       gedanken: "Noticing thoughts and letting them go",
     },
     point1:
-      "In this example, a person described their current problem. They have to prepare a presentation, have the thought “I'll embarrass myself”, feel afraid and notice their heart beating fast.",
+      "In this example, a person described their current problem. They have to prepare a presentation, have the thought “I'll embarrass myself”, feel afraid and notice their heart beating fast. We have placed these experiences as billiard balls on a table.",
     point2:
-      "We have placed these experiences as billiard balls on a table. Next to them, we placed balls for what helps the person cope with these unpleasant experiences in the long run. For example, giving the presentation despite the fear.",
+      "Next to them, we placed balls for what helps the person cope with these unpleasant experiences in the long run. For example, giving the presentation despite the fear, or letting the thoughts go.",
     point3:
       "If we look closely, we notice that “giving the presentation despite the fear” lies quite centrally on the billiard table. If we play this ball, it could influence the thought “I'll embarrass myself”, the fear and the pounding heart in the long run.",
     point4:
       "In psychotherapy, it could help to start with exactly this ball. So it would make sense to strengthen this resource first and thereby reduce the burden.",
     point5:
-      "In the next steps, we will look at your billiard table and find out which of your resources we want to strengthen.",
+      "In the next steps, we will create <strong>your billiard table</strong> and find out which of your resources we want to strengthen.",
   },
   step0: {
     title: "Welcome to Network Creation",
@@ -67,20 +67,20 @@ export default {
     },
   },
   step1: {
-    title: "The problem you want to address first.",
+    title: "The problem you currently want to work on.",
     infoTitle:
-      "We want to focus on one of your problems during network creation, with the following questions helping:",
+      "We would first like to focus on one of your problems. The following question can help:",
     shortTitle: "Problem",
     situationLabel:
-      "Are you putting yourself in danger? Are you putting others in danger? Is there anything that could interfere with therapy? What is currently restricting you the most in life?",
+      "What is currently restricting you the most in life?",
     situationPlaceholder: "Describe your current problem...",
-    situationExample: "Example: I am unable to complete my homework.",
+    situationExample: "Example: I am very afraid of giving presentations.",
   },
   step2: {
     shortTitle: "Thoughts",
     infoTitle:
       "Please indicate which thought burdens you the most. If you are burdened by multiple thoughts, you have the option to specify several thoughts.",
-    reactionsLabel: "Which thoughts burden you?",
+    reactionsLabel: "Which thoughts burden you in relation to your problem?",
     reactionsExample:
       'Example: "I\'ll never manage this", "I\'m too stupid for this"',
     addReactionPlaceholder: "Enter thoughts",
@@ -91,7 +91,7 @@ export default {
     infoTitle:
       "Please indicate which feeling burdens you the most. If you are burdened by multiple feelings, you have the option to specify several feelings.",
     reactionsLabel:
-      "Which feelings burden you (e.g., fear, anger, disgust, guilt, shame)?",
+      "Which feelings burden you in relation to your problem?",
     reactionsExample:
       "Example: Anger, Sadness, Anxiety, Overwhelm, Hopelessness",
     addReactionPlaceholder: "Enter a feeling",
@@ -101,7 +101,7 @@ export default {
     shortTitle: "Body",
     infoTitle:
       "Please indicate which bodily sensation burdens you the most. If you are burdened by multiple bodily sensations, you have the option to specify several bodily sensations.",
-    reactionsLabel: "Which bodily sensations burden you?",
+    reactionsLabel: "Which bodily sensations burden you in relation to your problem?",
     reactionsExample:
       "Example: Muscle tension, fatigue, restlessness, nausea, headaches",
     addReactionPlaceholder: "Enter a body reaction",

@@ -20,27 +20,27 @@ export default {
     title: "Was ist ein Netzwerk? (Beispiel)",
     shortTitle: "Beispiel",
     tableAlt:
-      "Billardtisch mit den Kugeln „Ich blamiere mich“, „Angst“ und „Herzklopfen“ sowie den Ressourcen „Bedürfnisse und Emotionen wahrnehmen“, „Trotz Angst hingehen und das Referat halten“ und „Gedanken wahrnehmen und ziehen lassen“",
+      "Billardtisch mit den Kugeln „Ich blamiere mich“, „Angst“ und „Herzklopfen“ sowie den Ressourcen „Angst zulassen“, „Trotz Angst das Referat halten“ und „Gedanken wahrnehmen und ziehen lassen“",
     nextPart: "Nächster Schritt",
     prevPart: "Zurück",
     balls: {
       blamiere: "Ich blamiere mich",
       angst: "Angst",
       herzklopfen: "Herzklopfen",
-      beduerfnisse: "Bedürfnisse und Emotionen wahrnehmen",
-      referat: "Trotz Angst hingehen und das Referat halten",
+      beduerfnisse: "Angst zulassen",
+      referat: "Trotz Angst das Referat halten",
       gedanken: "Gedanken wahrnehmen und ziehen lassen",
     },
     point1:
-      "Im abgebildeten Beispiel hat eine Person von ihrem aktuellen Problem berichtet. Sie muss ein Referat schreiben, hat den Gedanken „Ich blamiere mich“, hat Angst und spürt einen schnellen Herzschlag.",
+      "Im abgebildeten Beispiel hat eine Person von ihrem aktuellen Problem berichtet. Sie muss ein Referat schreiben, hat den Gedanken „Ich blamiere mich“, hat Angst und spürt einen schnellen Herzschlag. Dieses Erleben haben wir als Billardkugeln auf einen Tisch gelegt.",
     point2:
-      "Dieses Erleben haben wir als Billardkugeln auf einen Tisch gelegt. Daneben haben wir Kugeln für das gelegt, was der Person langfristig hilft, mit dem unangenehmen Erleben umzugehen. Zum Beispiel trotz Angst das Referat halten.",
+      "Daneben haben wir Kugeln für das gelegt, was der Person langfristig hilft, mit dem unangenehmen Erleben umzugehen. Zum Beispiel trotz Angst das Referat halten, oder die Gedanken ziehen zu lassen.",
     point3:
       "Wenn wir genau hinschauen, merken wir, dass „trotz Angst das Referat halten“ ziemlich zentral auf dem Billardtisch liegt. Wenn wir diese Kugel anspielen, könnte dies den Gedanken „Ich blamiere mich“, die Angst und das Herzklopfen langfristig beeinflussen.",
     point4:
       "In der Psychotherapie könnte es helfen, genau mit dieser Kugel anzufangen. Es wäre also sinnvoll, diese Ressource zuerst zu stärken und so die Belastungen zu reduzieren.",
     point5:
-      "In den nächsten Schritten schauen wir auf Ihren Billardtisch und prüfen, welche Ressourcen wir bei Ihnen stärken möchten.",
+      "In den nächsten Schritten erstellen wir <strong>Ihren Billardtisch</strong> und prüfen, welche Ressourcen wir bei Ihnen stärken möchten.",
   },
   step0: {
     title: "Willkommen zur Netzwerk-Erstellung",
@@ -69,21 +69,21 @@ export default {
     },
   },
   step1: {
-    title: "Das Problem, welches Sie zuerst bearbeiten möchten.",
+    title: "Das Problem, welches Sie aktuell bearbeiten möchten.",
     infoTitle:
-      "Wir möchten uns bei der Netzwerk-Erstellung zunächst auf eines Ihrer Probleme festlegen, wobei folgende Fragen helfen können:",
+      "Wir möchten uns zunächst auf eines Ihrer Probleme festlegen, wobei folgende Frage helfen kann:",
     shortTitle: "Problem",
     situationLabel:
-      "Bringen Sie sich selbst in Gefahr? Bringen Sie andere in Gefahr? Gibt es etwas, das die Therapie stören könnte? Was schränkt Sie aktuell am meisten im Leben ein?",
+      "Was schränkt Sie aktuell am meisten im Leben ein?",
     situationPlaceholder: "Beschreiben Sie Ihr aktuelles Problem...",
     situationExample:
-      "Beispiel: Ich schaffe es nicht, meine Hausarbeit fertigzustellen.",
+      "Beispiel: Ich habe sehr starke Angst vor Referaten.",
   },
   step2: {
     shortTitle: "Gedanken",
     infoTitle:
       "Bitte geben Sie an, welcher Gedanke Sie am meisten belastet. Wenn Sie durch mehrere Gedanken belastet sind, haben Sie die Möglichkeit mehrere Gedanken anzugeben.",
-    reactionsLabel: "Welche Gedanken belasten Sie?",
+    reactionsLabel: "Welche Gedanken belasten Sie in Bezug auf Ihr Problem?",
     reactionsExample:
       'Beispiel: „Ich schaffe das niemals", „Ich bin zu blöd dafür"',
     addReactionPlaceholder: "Ein Gedanke eingeben...",
@@ -94,7 +94,7 @@ export default {
     infoTitle:
       "Bitte geben Sie an, welches Gefühl Sie am meisten belastet. Wenn Sie durch mehrere Gefühle belastet sind, haben Sie die Möglichkeit mehrere Gefühle anzugeben.",
     reactionsLabel:
-      "Welche Gefühle belasten Sie (z. B. Angst, Ärger, Ekel, Schuld, Scham)?",
+      "Welche Gefühle belasten Sie in Bezug auf Ihr Problem?",
     reactionsExample:
       "Beispiel: Wut, Traurigkeit, Angst, Überforderung, Hoffnungslosigkeit",
     addReactionPlaceholder: "Ein Gefühl eingeben...",
@@ -104,7 +104,7 @@ export default {
     shortTitle: "Körper",
     infoTitle:
       "Bitte geben Sie an, welche Körperempfindung Sie am meisten belastet. Wenn Sie durch mehrere Körperempfindungen belastet sind, haben Sie die Möglichkeit mehrere Körperempfindungen anzugeben.",
-    reactionsLabel: "Welche Körperempfindungen belasten Sie?",
+    reactionsLabel: "Welche Körperempfindungen belasten Sie in Bezug auf Ihr Problem?",
     reactionsExample:
       "Beispiel: Muskelverspannungen, Müdigkeit, Unruhe, Übelkeit, Kopfschmerzen",
     addReactionPlaceholder: "Eine Körperreaktion eingeben...",

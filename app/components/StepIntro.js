@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Trans } from 'react-i18next';
 import { useTranslation } from '../i18n/i18n-client';
 import { useFormContext } from './context/FormContext';
 import Button from './ui/Button';
@@ -133,7 +134,12 @@ export default function StepIntro() {
                             >
                                 {n}
                             </span>
-                            <span>{t(`stepIntro.point${n}`)}</span>
+                            <span>
+                                <Trans
+                                    i18nKey={`stepIntro.point${n}`}
+                                    components={{ strong: <strong className="font-semibold" /> }}
+                                />
+                            </span>
                         </li>
                     ))}
                 </ol>
